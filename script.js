@@ -1407,23 +1407,55 @@ document.addEventListener("click", event => {
   form.addEventListener("submit", e => {
     e.preventDefault();
     if (!portfolioRequestEndpoint) return;
-    // A top-level POST lets Apps Script display its confirmed delivery result.
-    // It also avoids cross-origin reads and addresses blocked popup settings.
-    const result = window.open("", "portfolioRequestResult", "popup,width=480,height=480");
-    if (!result) {
-      status.textContent = "Allow the request window to open, then select Send again.";
-      return;
-    }
+    const receipt = crypto.randomUUID();
+    const fields = new FormData(form);
+    const firstName = String(fields.get("name")).trim().split(/\s+/)[0];
+    const frame = document.createElement("iframe");
+    frame.name = "receipt-" + receipt;
+    frame.hidden = true;
     const post = document.createElement("form");
     post.method = "post";
     post.action = portfolioRequestEndpoint;
-    post.target = "portfolioRequestResult";
-    for (const [name,value] of [...new FormData(form), ["project", trigger.dataset.fileRequest]]) {
+    post.target = frame.name;
+    post.hidden = true;
+    for (const [name, value] of [...fields, ["project", trigger.dataset.fileRequest], ["receipt", receipt]]) {
       const field = document.createElement("input");
-      field.type = "hidden"; field.name = name; field.value = value; post.append(field);
+      field.type = "hidden";
+      field.name = name;
+      field.value = value;
+      post.append(field);
     }
-    document.body.append(post);
-    post.submit(); post.remove(); dialog.close();
+    function cleanup() {
+      clearTimeout(timeout);
+      window.removeEventListener("message", confirmReceipt);
+      dialog.removeEventListener("close", cleanup);
+      frame.remove();
+      post.remove();
+    }
+    function confirmReceipt(event) {
+      if (!/^https:\/\/(?:script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com)$/.test(event.origin) ||
+          event.data?.type !== "portfolio-request-received" || event.data.receipt !== receipt) return;
+      cleanup();
+      dialog.style.cssText = "background:#17283d;color:white;border-top:3px solid #e2c995";
+      dialog.innerHTML = `<form method="dialog">
+        <h3 id="request-file-title"></h3>
+        <p>I’m glad you took the time to explore my work. I’ve received your request and will email you all four project files once I approve it. I hope we get the chance to work together.</p>
+        <p>Rukmini KS</p><button class="request-send" autofocus>Close</button>
+      </form>`;
+      dialog.querySelector("h3").textContent = "Thank you, " + firstName + "!";
+      dialog.querySelector("button").focus();
+    }
+    const timeout = setTimeout(() => {
+      cleanup();
+      send.disabled = false;
+      status.textContent = "We couldn’t confirm your request. Please try again.";
+    }, 25000);
+    send.disabled = true;
+    status.textContent = "Sending your request…";
+    window.addEventListener("message", confirmReceipt);
+    dialog.addEventListener("close", cleanup);
+    document.body.append(frame, post);
+    post.submit();
   });
   dialog.querySelector("[data-close]").onclick = () => dialog.close();
   dialog.addEventListener("close", () => { dialog.remove(); trigger.focus(); }, {once:true});
