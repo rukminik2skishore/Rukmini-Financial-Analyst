@@ -1384,7 +1384,7 @@ function excelAccess(project) {
 }
 
 // Set this to the deployed Portfolio Download Requests web app URL.
-const portfolioRequestEndpoint = "";
+const portfolioRequestEndpoint = "https://script.google.com/macros/s/AKfycbxGWbpEk0I3GZdOnZ-ts6p0EIWGiDzyM350gWtz7_mA2nYa36pgfq3BOIGe8xlXiclR/exec";
 document.addEventListener("click", event => {
   const trigger = event.target.closest("[data-file-request]");
   if (!trigger) return;
