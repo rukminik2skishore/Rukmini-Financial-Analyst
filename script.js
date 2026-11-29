@@ -1403,19 +1403,13 @@ document.addEventListener("click", event => {
   const titles = { fpa: "FP&A workbook", dcf: "DCF valuation workbook", sql: "SQL analysis file", dataset: "Dashboard dataset" };
   const title = titles[trigger.dataset.fileRequest];
   dialog.querySelector(".request-project").textContent = title;
-  if (!portfolioRequestEndpoint) status.textContent = "Send opens your email app with the request ready to send.";
+  if (!portfolioRequestEndpoint) {
+    send.disabled = true;
+    status.textContent = "File requests are temporarily unavailable.";
+  }
   form.addEventListener("submit", e => {
     e.preventDefault();
-    if (!portfolioRequestEndpoint) {
-      const contact = document.querySelector('a[href^="mailto:"]');
-      if (!contact) { status.textContent = "The portfolio contact link is unavailable."; return; }
-      const mail = new URL(contact.href);
-      mail.searchParams.set("subject", "Portfolio file request: " + title);
-      mail.searchParams.set("body", "Hi Rukmini,\\n\\nPlease send me the " + title + ".\\nName: " + form.elements.name.value.trim() + "\\nEmail: " + form.elements.email.value.trim());
-      window.location.href = mail.href.replace(/\+/g, "%20");
-      status.textContent = "Thank you for your interest! Finish sending the request in your email app.";
-      return;
-    }
+    if (!portfolioRequestEndpoint) return;
     // A top-level POST lets Apps Script display its confirmed delivery result.
     // It also avoids cross-origin reads and addresses blocked popup settings.
     const result = window.open("", "portfolioRequestResult", "popup,width=480,height=480");
