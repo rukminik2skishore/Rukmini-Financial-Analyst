@@ -4239,3 +4239,68 @@ a[href*="credly.com/badges/"]:any-link {
   padding: 12px 22px; font: inherit; font-weight: 700; cursor: pointer;
 }
 #projects .portfolio-request-dialog button:focus-visible { outline: 2px solid #e2c995; outline-offset: 3px; }
+
+/* Portfolio surfaces use the dashboard's night-blue canvas and warm gold. */
+:root {
+  --portfolio-night: #06151e;
+  --portfolio-panel: linear-gradient(120deg, #102b37, #0b212c);
+  --portfolio-gold: #d6b875;
+  --portfolio-white: #edf3f4;
+  --portfolio-muted: #bbccd5;
+  --portfolio-line: #38505d;
+}
+body {
+  background: radial-gradient(ellipse at top right, #143744, transparent 65%), var(--portfolio-night);
+  color: var(--portfolio-white);
+}
+body > header {
+  background: #091c28;
+  border-color: var(--portfolio-line);
+}
+body > header .site-title a, body > header nav a { color: var(--portfolio-white); }
+body > header .site-title { font-family: Georgia, serif; font-weight: 500; }
+body > header nav a:is(:hover,.active), .site-monogram { color: var(--portfolio-gold); }
+body > header nav a::after { background: var(--portfolio-gold); }
+body main > :is(#home,#about,#experience,#projects,#education,#skills,#resume,#contact).section {
+  background: linear-gradient(125deg, #17283d, #102632 75%, #0c2430);
+  border-color: var(--portfolio-line);
+  border-radius: 18px;
+}
+#home .rk-name, #home #rk-work-title, #about .rka-title, #experience .experience-hero h2,
+#projects .portfolio-project-title, #education .edu-title, #skills h2, #resume #rr-title, #contact #rc-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: var(--portfolio-white);
+}
+#home .rk-name { font-size: clamp(2.65rem, 5vw, 4.6rem); line-height: 1.06; }
+#home .rk-about { max-width: 85ch; }
+#home .rk-about p { color: var(--portfolio-muted); font-size: 1rem; line-height: 1.75; }
+#home :is(.rk-photo,.rk-project), #about .rka-card,
+#experience :is(.metric-card,.experience-profile-card,.experience-main-content,.sidebar-card,.expertise-mini-card,.value-card),
+#projects .portfolio-project-card, #education .edu-card, #skills .skill-item, #resume .rr-card, #contact .rc-card {
+  background: var(--portfolio-panel);
+  border: 1px solid var(--portfolio-line);
+  border-top: 2px solid #887c58;
+  border-radius: 12px;
+  box-shadow: none;
+}
+#home .rk-project:hover, #projects .portfolio-project-card:hover { border-color: var(--portfolio-gold); }
+#home .rk-role, #home #rk-work-title span, #about .rka-title span, #education .edu-title span,
+#projects .portfolio-project-title span, #experience .metric-card strong, #skills .skill-item {
+  color: var(--portfolio-gold);
+}
+#home .rk-actions a, #resume .rr-btn, #about .rka-button, #contact .rc-action {
+  border-radius: 8px;
+  background: #102b37;
+  border: 1px solid #887c58;
+  color: var(--portfolio-gold);
+}
+#home .rk-actions a:hover, #resume .rr-btn:hover, #about .rka-button:hover, #contact .rc-action:hover {
+  background: #23414b;
+}
+#projects .portfolio-detail-card { background: var(--portfolio-panel) !important; }
+#projects .portfolio-request-dialog { background: #0c2430; color: var(--portfolio-white); }
+.portfolio-footer { border-color: var(--portfolio-line); }
+.portfolio-footer .footer-tagline { color: var(--portfolio-muted); }
+.portfolio-footer .footer-name, .portfolio-footer .footer-links a { color: var(--portfolio-gold); }
+body :focus-visible { outline: 2px solid var(--portfolio-gold); outline-offset: 4px; }
