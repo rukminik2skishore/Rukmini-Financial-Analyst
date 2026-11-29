@@ -1429,3 +1429,28 @@ document.addEventListener("click", event => {
   dialog.addEventListener("close", () => { dialog.remove(); trigger.focus(); }, {once:true});
   document.getElementById("projects").append(dialog); dialog.showModal();
 });
+
+(function trackPortfolioVisits() {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+  let browserId = crypto.randomUUID();
+  try {
+    const key = "portfolioVisitorId";
+    browserId = localStorage.getItem(key) || browserId;
+    localStorage.setItem(key, browserId);
+  } catch {
+    // With storage disabled, the ID lasts only for this page.
+  }
+  let lastReport = 0;
+  function recordActivity() {
+    if (document.visibilityState !== "visible" || Date.now() - lastReport < 60000) return;
+    lastReport = Date.now();
+    const body = new URLSearchParams({ action: "visit", browserId });
+    fetch(portfolioRequestEndpoint, { method: "POST", body, mode: "no-cors", credentials: "omit", keepalive: true })
+      .catch(() => { lastReport = 0; });
+  }
+  recordActivity();
+  document.addEventListener("visibilitychange", recordActivity);
+  document.addEventListener("click", recordActivity);
+  document.addEventListener("keydown", recordActivity);
+  document.addEventListener("scroll", recordActivity, { passive: true });
+})();
