@@ -158,7 +158,7 @@ function showPortfolioProject(project) {
           </div>
 
           <div class="sql-download-area">
-            <button type="button" class="portfolio-download-btn" data-file-request="sql">Request file</button>
+            <button type="button" class="portfolio-download-btn" data-file-request="All four project files">Request all 4 files</button>
           </div>
         </div>
 
@@ -244,7 +244,7 @@ function showPortfolioProject(project) {
           </p>
 
           <div class="dashboard-action-buttons">
-            <button type="button" class="portfolio-download-btn" data-file-request="dataset">Request file</button>
+            <button type="button" class="portfolio-download-btn" data-file-request="All four project files">Request all 4 files</button>
           </div>
         </div>
 
@@ -1380,7 +1380,7 @@ document.addEventListener("click", function (event) {
 function excelAccess(project) {
   const previewUrls = { fpa: "", dcf: "" };
   const preview = previewUrls[project] ? '<details><summary>View Excel preview</summary><iframe title="Worksheet preview" loading="lazy" style="width:100%;height:65vh;border:0" src="' + previewUrls[project] + '"></iframe></details>' : '';
-  return preview + '<button type="button" class="portfolio-download-btn" data-file-request="' + project + '">Request Excel download</button>';
+  return preview + '<button type="button" class="portfolio-download-btn" data-file-request="All four project files">Request all 4 files</button>';
 }
 
 // Set this to the deployed Portfolio Download Requests web app URL.
@@ -1392,7 +1392,7 @@ document.addEventListener("click", event => {
   dialog.className = "portfolio-request-dialog";
   dialog.setAttribute("aria-labelledby", "request-file-title");
   dialog.innerHTML = `<form>
-    <button type="button" class="request-close" data-close aria-label="Close request form">×</button><h3 id="request-file-title">Request file access</h3><p class="request-project"></p>
+    <button type="button" class="request-close" data-close aria-label="Close request form">×</button><h3 id="request-file-title">Request all four project files</h3><p>Includes the FP&amp;A workbook, DCF valuation workbook, SQL analysis file, and dashboard dataset.</p>
     <label>Your email *<input type="email" name="email" placeholder="you@company.com" autocomplete="email" required maxlength="254"></label>
     <label>Full name *<input name="name" placeholder="Your full name" autocomplete="name" required maxlength="100"></label>
     <p role="status"></p><div class="request-actions">
@@ -1400,9 +1400,6 @@ document.addEventListener("click", event => {
   const form = dialog.querySelector("form");
   const status = form.querySelector('[role="status"]');
   const send = form.querySelector('[type="submit"]');
-  const titles = { fpa: "FP&A workbook", dcf: "DCF valuation workbook", sql: "SQL analysis file", dataset: "Dashboard dataset" };
-  const title = titles[trigger.dataset.fileRequest];
-  dialog.querySelector(".request-project").textContent = title;
   if (!portfolioRequestEndpoint) {
     send.disabled = true;
     status.textContent = "File requests are temporarily unavailable.";
